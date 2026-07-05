@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinTrackPro</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    
+    <aside>
+      <div class="top-left">
+        <div class="logo">
+          <img src="logo.JPG" alt="" />
+          <div class="text">
+            <h1 id="logoh1">FinTrack Pro</h1>
+            <h2 id="logoh2">Enterprise Finance</h2>
+          </div>
+        </div>
+        <div class="select-btn">
+          <button id="dashboard-btn"><i class="ri-dashboard-fill"></i>Dashboard</button>
+          <button id="setting-btn"><i class="ri-settings-5-line"></i>Settings</button>
+        </div>
+      </div>
+      <div class="bottom-left">
+        <button id="addtransactonbtn">+ Add Transaction</button>
+      </div>
+    </aside>
+    <main>
+      <nav>
+        <div class="navbox">
+          <button id="logout">
+            <i class="ri-logout-box-r-line"></i>Logout
+          </button>
+        </div>
+      </nav>
+      <section>
+        <div class="overview">
+          <h1 id="overviewh1">Financial Overview</h1>
+          <h2 id="overviewh2">Real-time tracking application</h2>
+        </div>
+        <div class="status">
+          <div class="divbox " id="colorchange">
+            <img src="balance.JPG" alt="" />
+            <h3>Current Balance</h3>
+            <h1 id="balance">₹0.00</h1>
+          </div>
+          <div class="divbox" id="colorchange">
+            <img src="profit.JPG" alt="" />
+            <h3>Total Income</h3>
+            <h1 id="green" id="income">₹0.00</h1>
+          </div>
+          <div class="divbox" id="colorchange">
+            <img src="expence.JPG" alt="" />
+            <h3>Total Expense</h3>
+            <h1 id="red" id="expense">₹0.00</h1>
+          </div>
+          <div class="divbox" id="colorchange">
+            <img src="transaction.JPG" alt="" />
+            <h3>Total Transactions</h3>
+            <h1 id="count">₹0.00</h1>
+          </div>
+        </div>
+        <div class="cash-flowbox">
+          <div class="cash">
+            <h2>Cash Flow Analysis</h2>
+
+            <canvas id="cashFlowChart"></canvas>
+          </div>
+          <div class="preferences">
+            <h1>Preferences</h1>
+            <div class="mode">
+              <span id="modechange">Dark Mode</span>
+              <label class="switch">
+                <input type="checkbox" id="themeToggle" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <hr />
+            <button><i class="ri-delete-bin-6-line"></i>Reset All Data</button>
+          </div>
+        </div>
+        <div class="all-transactions">
+          <div class="transaction-header">
+            <h2>All Transactions</h2>
+
+            <div class="filters">
+              <div class="search-box">
+                <i class="ri-search-line"></i>
+                <input
+                  type="text"
+                  id="searchInput"
+                  placeholder="Search transactions..."
+                />
+              </div>
+
+              <select id="filterType">
+                <option value="all">All Types</option>
+                <option value="income">Income Only</option>
+                <option value="expense">Expense Only</option>
+              </select>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>DATE</th>
+                <th>DESCRIPTION</th>
+                <th>CATEGORY</th>
+                <th>AMOUNT</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="transactionTable"></tbody>
+          </table>
+        </div>
+      </section>
+</div>
+<!-- ================= Add Transaction Modal ================= -->
+
+<div class="modal-overlay hidden" id="modal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <h2 id="modalTitle">
+                Add Transaction
+            </h2>
+
+            <button id="closeModal">
+                <i class="ri-close-line"></i>
+            </button>
+
+        </div>
+
+        <form id="transactionForm">
+
+            <input type="hidden" id="editIndex">
+
+            <div class="form-group">
+
+                <label>Type</label>
+
+                <select id="type">
+
+                    <option value="income">
+                        Income
+                    </option>
+
+                    <option value="expense">
+                        Expense
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Description</label>
+
+                <input
+                    type="text"
+                    id="description"
+                    required
+                >
+
+            </div>
+
+            <div class="row">
+
+                <div class="form-group">
+
+                    <label>Amount</label>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Date</label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Category</label>
+
+                <select id="category">
+
+                    <option>Salary</option>
+
+                    <option>Food</option>
+
+                    <option>Shopping</option>
+
+                    <option>Bills</option>
+
+                    <option>Travel</option>
+
+                    <option>Entertainment</option>
+
+                    <option>Other</option>
+
+                </select>
+
+            </div>
+
+            <button type="submit" class="save-btn">
+                Save Transaction
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+    </main>
+    
+    <script src="script.js"></script>
+  </body>
+</html>
